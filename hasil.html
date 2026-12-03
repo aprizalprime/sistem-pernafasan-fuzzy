@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hasil ranking keyakinan penyakit pernapasan berdasarkan perhitungan Fuzzy Mamdani.">
+  <title>Hasil Deteksi — NapasCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="hasil">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="NapasCare, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 10c-1.8-2.4-5.4-1.7-6.4 1.3-1 3 .2 6.7 2.8 7.2 1.9.4 3.3-1.5 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 10c1.8-2.4 5.4-1.7 6.4 1.3 1 3-.2 6.7-2.8 7.2-1.9.4-3.3-1.5-3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Napas<span>Care</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="skrining.html" aria-current="page">Skrining</a>
+        <a href="landasan.html">Landasan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">Langkah 2 dari 2</span>
+        <h1>Hasil Deteksi Dini</h1>
+        <p id="waktu-hasil">
+          Perhitungan dilakukan secara lokal di browser menggunakan Fuzzy Mamdani.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+
+        <div class="disclaimer-banner" role="note">
+          <span class="disclaimer-icon" aria-hidden="true">!</span>
+          <p>
+            <strong>Disclaimer medis:</strong> Hasil ini adalah skrining awal
+            berbasis fuzzy, bukan diagnosis medis. Konsultasikan gejala Anda
+            dengan dokter atau tenaga kesehatan untuk pemeriksaan lebih lanjut.
+          </p>
+        </div>
+
+        <noscript>
+          <div class="noscript-note">
+            Halaman hasil memerlukan JavaScript untuk membaca data skrining dan
+            menampilkan ranking. Aktifkan JavaScript, lalu ulangi deteksi.
+          </div>
+        </noscript>
+
+        <div class="result-summary" id="ringkasan-utama">
+          <span class="eyebrow" id="ringkasan-label">Indikasi terkuat</span>
+          <h2 id="ringkasan-nama">Memproses hasil…</h2>
+          <p id="ringkasan-detail">Menghitung derajat keyakinan penyakit.</p>
+        </div>
+
+        <div class="ranking-head">
+          <h2>Ranking Keyakinan Penyakit</h2>
+          <p>Nilai 0–100% · Fuzzy Mamdani</p>
+        </div>
+
+        <div class="result-list" id="daftar-hasil"></div>
+
+        <section class="card" id="kartu-input" hidden>
+          <div class="card-heading">
+            <h2>Gejala yang Dilaporkan</h2>
+            <p id="jumlah-input"></p>
+          </div>
+          <div class="chip-list" id="ringkasan-input"></div>
+        </section>
+
+        <div class="result-actions">
+          <a class="btn btn-primary" href="skrining.html">
+            Ulangi Deteksi
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="index.html">Kembali ke Beranda</a>
+        </div>
+
+        <p class="result-note">
+          Nilai menunjukkan derajat keyakinan fuzzy, bukan probabilitas medis.
+          Semakin tinggi nilai, semakin kuat pola gejala yang cocok dengan rule
+          penyakit tersebut.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer medis:</strong> Aplikasi ini merupakan alat bantu
+        skrining awal dan tidak menggantikan diagnosis dokter. Untuk keluhan
+        berat seperti sesak napas memberat, nyeri dada, atau batuk berdarah,
+        segera hubungi layanan kesehatan terdekat.
+      </p>
+      <div class="footer-bottom">
+        <p>NapasCare · Tugas Kecerdasan Buatan</p>
+        <p>HTML, CSS, dan JavaScript murni</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/knowledge.js"></script>
+  <script src="js/fuzzy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landasan ilmiah dan penjelasan empat tahap Metode Fuzzy Mamdani yang digunakan NapasCare.">
+  <title>Landasan Ilmiah — NapasCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="landasan">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="NapasCare, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 10c-1.8-2.4-5.4-1.7-6.4 1.3-1 3 .2 6.7 2.8 7.2 1.9.4 3.3-1.5 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 10c1.8-2.4 5.4-1.7 6.4 1.3 1 3-.2 6.7-2.8 7.2-1.9.4-3.3-1.5-3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Napas<span>Care</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="landasan.html" aria-current="page">Landasan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">Landasan ilmiah</span>
+        <h1>Metode Fuzzy Mamdani</h1>
+        <p>
+          Pendekatan inferensi fuzzy dipilih karena mampu mengolah gejala yang
+          bersifat samar dan bertingkat, seperti “sedikit sesak” atau “cukup
+          sering batuk”, menjadi derajat keyakinan yang terukur.
+        </p>
+      </div>
+    </section>
+
+    <!-- Empat tahap -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Alur perhitungan</span>
+          <h2>Empat Tahap Inferensi Mamdani</h2>
+          <p>
+            Setiap nilai gejala melewati pipeline yang sama sebelum menghasilkan
+            satu ranking penyakit.
+          </p>
+        </div>
+
+        <div class="stage-grid">
+          <article class="stage-card">
+            <span class="stage-label"><span>1</span> Fuzzifikasi</span>
+            <h3>Mengubah nilai tegas menjadi derajat keanggotaan</h3>
+            <p>
+              Nilai gejala 0–100 dipetakan ke tiga himpunan fuzzy: ringan,
+              sedang, dan berat. Hasilnya berupa derajat 0–1 untuk masing-masing
+              himpunan.
+            </p>
+            <p class="formula">μA(x) ∈ [0, 1]</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-label"><span>2</span> Evaluasi Rule</span>
+            <h3>Menghitung nilai alpha setiap rule</h3>
+            <p>
+              Setiap rule IF–THEN memiliki satu atau dua antecedent. Operator
+              AND dihitung dengan MIN, sehingga alpha rule ditentukan oleh
+              antecedent dengan derajat terkecil.
+            </p>
+            <p class="formula">αᵢ = min(μA(x), μB(y))</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-label"><span>3</span> Agregasi</span>
+            <h3>Menggabungkan kontribusi semua rule</h3>
+            <p>
+              Rule dengan penyakit dan kategori output yang sama digabung
+              menggunakan operator MAX. Hasilnya adalah derajat untuk kategori
+              rendah, sedang, dan tinggi pada setiap penyakit.
+            </p>
+            <p class="formula">agregasi[k] = max(α₁, α₂, …, αₙ)</p>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-label"><span>4</span> Defuzzifikasi</span>
+            <h3>Menghitung nilai tegas dengan centroid</h3>
+            <p>
+              Area hasil inferensi dipotong sesuai nilai agregasi, lalu pusat
+              massanya dihitung. Nilai inilah yang ditampilkan sebagai
+              persentase keyakinan penyakit.
+            </p>
+            <p class="formula">z = Σ(x · μ(x)) / Σ μ(x)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Variabel fuzzy -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Variabel</span>
+          <h2>Himpunan Fuzzy Input dan Output</h2>
+          <p>
+            Baik gejala maupun derajat keyakinan penyakit menggunakan domain
+            0–100 dengan tiga himpunan yang sama.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Fungsi keanggotaan</h3>
+          <p>
+            Himpunan ringan dan berat menggunakan trapesium, sedangkan himpunan
+            sedang menggunakan segitiga. Parameter ini dipakai konsisten pada
+            input gejala dan output penyakit.
+          </p>
+
+          <div class="mf-grid">
+            <div class="mf-row">
+              <span class="mf-name">Ringan</span>
+              <span class="mf-shape">Trapesium (0, 0, 25, 50)</span>
+            </div>
+            <div class="mf-row">
+              <span class="mf-name">Sedang</span>
+              <span class="mf-shape">Segitiga (25, 50, 75)</span>
+            </div>
+            <div class="mf-row">
+              <span class="mf-name">Berat</span>
+              <span class="mf-shape">Trapesium (50, 75, 100, 100)</span>
+            </div>
+          </div>
+
+          <p class="mf-note">
+            Kategori hasil akhir ditentukan dari nilai centroid:
+            <strong>≥ 75</strong> masuk kategori Tinggi,
+            <strong>≥ 45</strong> kategori Sedang, dan di bawah 45 kategori
+            Rendah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rule base -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Basis aturan</span>
+          <h2>Rule Base 27 Aturan</h2>
+          <p>
+            Setiap penyakit memiliki rule yang merepresentasikan kombinasi
+            gejala khasnya.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Contoh rule</h3>
+          <p class="formula mt-0">
+            R01: IF G01 Berat AND G03 Berat THEN Asma Tinggi
+          </p>
+          <p class="mt-md">
+            Operator AND dihitung dengan MIN, kemudian seluruh kontribusi rule
+            untuk penyakit yang sama diagregasi dengan MAX. Jumlah rule per
+            penyakit adalah sebagai berikut.
+          </p>
+
+          <ul class="pill-list pill-list-left">
+            <li>Asma · 6 rule</li>
+            <li>PPOK · 6 rule</li>
+            <li>FPI · 5 rule</li>
+            <li>Bronkiektasis · 5 rule</li>
+            <li>Sarkoidosis · 5 rule</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jurnal -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Referensi</span>
+          <h2>Jurnal Acuan</h2>
+          <p>
+            Metode inferensi dan basis penyakit/gejala disusun berdasarkan dua
+            publikasi berikut.
+          </p>
+        </div>
+
+        <div class="journal-list">
+          <article class="journal-card">
+            <div class="journal-meta">
+              <span class="journal-year">2013</span>
+              <span class="muted">JUSTIN · Universitas Tanjungpura</span>
+            </div>
+            <h3>
+              Wiweka, E. P. (2013). Sistem Pakar Diagnosa Infeksi Saluran
+              Pernafasan Akut (ISPA) Menggunakan Logika Fuzzy.
+            </h3>
+            <p>
+              Acuan utama penerapan logika fuzzy Mamdani untuk diagnosis awal
+              gangguan saluran pernapasan.
+            </p>
+            <a class="journal-link"
+               href="https://jurnal.untan.ac.id/index.php/justin/article/view/1120"
+               target="_blank" rel="noopener noreferrer">
+              jurnal.untan.ac.id/index.php/justin/article/view/1120
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="journal-card">
+            <div class="journal-meta">
+              <span class="journal-year">2024</span>
+              <span class="muted">JAMASTIKA · Vol. 3 No. 2</span>
+            </div>
+            <h3>
+              Fajrina, N. S., Nurdianto, M. A., Zahran, M. S., &amp; Sari, A. P.
+              (2024). Penerapan Sistem Pakar untuk Diagnosis Awal Penyakit
+              Pernapasan Kronis pada Manusia.
+            </h3>
+            <p>
+              Acuan basis penyakit dan gejala pernapasan kronis yang digunakan
+              dalam penyusunan rule base sistem.
+            </p>
+          </article>
+        </div>
+
+        <p class="result-note text-left">
+          Catatan: tautan jurnal eksternal dibuka di tab baru.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Uji metode dengan gejala Anda</h2>
+          <p>
+            Masukkan tingkat keparahan gejala, lalu lihat bagaimana pipeline
+            Fuzzy Mamdani menghasilkan ranking keyakinan.
+          </p>
+          <a class="btn btn-light" href="skrining.html">
+            Mulai Skrining
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer medis:</strong> Penjelasan pada halaman ini bersifat
+        edukatif untuk keperluan akademik. Aplikasi tidak menggantikan
+        pemeriksaan, diagnosis, atau penanganan oleh tenaga kesehatan
+        profesional.
+      </p>
+      <div class="footer-bottom">
+        <p>NapasCare · Tugas Kecerdasan Buatan</p>
+        <p>HTML, CSS, dan JavaScript murni</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/knowledge.js"></script>
+  <script src="js/fuzzy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

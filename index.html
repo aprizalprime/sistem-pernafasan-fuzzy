@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NapasCare — sistem deteksi dini penyakit pernapasan kronis menggunakan Metode Fuzzy Mamdani. Skrining awal gratis berbasis 19 gejala.">
+  <title>NapasCare — Deteksi Dini Penyakit Pernapasan dengan Fuzzy Mamdani</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="NapasCare, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 10c-1.8-2.4-5.4-1.7-6.4 1.3-1 3 .2 6.7 2.8 7.2 1.9.4 3.3-1.5 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 10c1.8-2.4 5.4-1.7 6.4 1.3 1 3-.2 6.7-2.8 7.2-1.9.4-3.3-1.5-3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Napas<span>Care</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html" aria-current="page">Beranda</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="landasan.html">Landasan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="badge">Skrining awal • Gratis</span>
+        <h1>Kenali Gejala,<br><span class="grad">Jaga Pernapasan.</span></h1>
+        <p class="lead">
+          Sistem deteksi dini penyakit pernapasan kronis menggunakan Metode
+          Fuzzy Mamdani.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="skrining.html">
+            Mulai Deteksi
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="landasan.html">Pelajari Metode</a>
+        </div>
+
+        <ul class="stats" aria-label="Ringkasan sistem">
+          <li>
+            <strong class="stat-value">5</strong>
+            <span class="stat-label">Penyakit</span>
+          </li>
+          <li>
+            <strong class="stat-value">19</strong>
+            <span class="stat-label">Gejala</span>
+          </li>
+          <li>
+            <strong class="stat-value stat-teks">Fuzzy Mamdani</strong>
+            <span class="stat-label">Metode inferensi</span>
+          </li>
+        </ul>
+
+        <p class="hero-note">± 3 menit · Tanpa data pribadi · Hasil langsung di browser</p>
+      </div>
+    </section>
+
+    <!-- Cara kerja -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Alur inferensi</span>
+          <h2>Bagaimana Fuzzy Mamdani Bekerja?</h2>
+          <p>
+            Nilai gejala diolah melalui empat tahap inferensi untuk menghasilkan
+            derajat keyakinan setiap penyakit.
+          </p>
+        </div>
+
+        <div class="pipeline">
+          <article class="step-card">
+            <span class="step-num">TAHAP 01</span>
+            <h3>Fuzzifikasi</h3>
+            <p>Nilai 0–100 tiap gejala diubah menjadi derajat ringan, sedang, dan berat.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">TAHAP 02</span>
+            <h3>Evaluasi Rule</h3>
+            <p>Setiap rule dievaluasi dengan operator AND = MIN terhadap antecedent-nya.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">TAHAP 03</span>
+            <h3>Agregasi</h3>
+            <p>Nilai alpha semua rule untuk penyakit yang sama digabung dengan MAX.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">TAHAP 04</span>
+            <h3>Defuzzifikasi</h3>
+            <p>Metode centroid menghitung satu nilai tegas 0–100 sebagai hasil akhir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penyakit -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Cakupan sistem</span>
+          <h2>Penyakit yang Dapat Dikenali</h2>
+          <p>
+            Lima penyakit pernapasan kronis dimodelkan melalui 27 rule IF–THEN
+            berdasarkan pola gejala yang khas.
+          </p>
+        </div>
+
+        <ul class="pill-list" aria-label="Daftar penyakit">
+          <li>Asma</li>
+          <li>PPOK</li>
+          <li>FPI (Fibrosis Paru Idiopatik)</li>
+          <li>Bronkiektasis</li>
+          <li>Sarkoidosis</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Landasan ilmiah ringkas -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Dasar metode</span>
+          <h2>Landasan Ilmiah</h2>
+          <p>
+            Metode inferensi dan basis gejala disusun dari acuan jurnal, bukan
+            diagnosis medis.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Fuzzy Mamdani untuk skrining awal</h3>
+          <p>
+            Sistem menerapkan fuzzifikasi, evaluasi rule, agregasi, dan
+            defuzzifikasi centroid. Acuan utama metode adalah penelitian
+            Wiweka (2013) tentang sistem pakar ISPA dengan logika fuzzy,
+            sedangkan basis penyakit dan gejala mengacu pada Fajrina dkk. (2024).
+          </p>
+
+          <ul class="check-list">
+            <li>19 gejala dengan skala keparahan 0–100.</li>
+            <li>27 rule IF–THEN untuk 5 penyakit pernapasan kronis.</li>
+            <li>Operator AND = MIN, agregasi = MAX, defuzzifikasi centroid.</li>
+            <li>Hasil berupa ranking keyakinan 0–100% beserta kategori.</li>
+          </ul>
+
+          <a class="link-arrow" href="landasan.html">Baca landasan ilmiah lengkap</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Siap mengenali gejalanya?</h2>
+          <p>
+            Jawab 19 gejala dengan slider, lalu lihat ranking keyakinan penyakit
+            secara langsung di browser Anda.
+          </p>
+          <a class="btn btn-light" href="skrining.html">
+            Mulai Deteksi Sekarang
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer medis:</strong> Aplikasi ini merupakan alat bantu
+        skrining awal berbasis Fuzzy Mamdani dan tidak menggantikan diagnosis
+        dokter. Jika Anda mengalami sesak napas berat, nyeri dada, atau batuk
+        berdarah, segera cari bantuan medis.
+      </p>
+      <div class="footer-bottom">
+        <p>NapasCare · Tugas Kecerdasan Buatan</p>
+        <p>HTML, CSS, dan JavaScript murni</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/knowledge.js"></script>
+  <script src="js/fuzzy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

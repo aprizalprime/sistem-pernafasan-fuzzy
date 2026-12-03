@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Form skrining 19 gejala penyakit pernapasan kronis dengan skala keparahan 0–100.">
+  <title>Skrining Gejala — NapasCare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="skrining">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="NapasCare, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 10c-1.8-2.4-5.4-1.7-6.4 1.3-1 3 .2 6.7 2.8 7.2 1.9.4 3.3-1.5 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 10c1.8-2.4 5.4-1.7 6.4 1.3 1 3-.2 6.7-2.8 7.2-1.9.4-3.3-1.5-3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Napas<span>Care</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="skrining.html" aria-current="page">Skrining</a>
+        <a href="landasan.html">Landasan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">Langkah 1 dari 2</span>
+        <h1>Skrining Gejala</h1>
+        <p>
+          Nilai tingkat keparahan 19 gejala sesuai kondisi yang Anda rasakan
+          dalam beberapa minggu terakhir. Tidak ada jawaban benar atau salah.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="callout">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <p>
+            <strong>Petunjuk:</strong> 0 = tidak ada/tidak pernah, 100 = sangat
+            parah/sering. Geser slider untuk setiap gejala yang Anda alami.
+          </p>
+        </div>
+
+        <noscript>
+          <div class="noscript-note">
+            Aplikasi ini memerlukan JavaScript untuk menampilkan slider dan
+            menghitung hasil. Aktifkan JavaScript di browser Anda, lalu muat
+            ulang halaman.
+          </div>
+        </noscript>
+
+        <form class="form-card" id="form-skrining" novalidate>
+          <div class="progress-card">
+            <div class="progress-head">
+              <span>Gejala terisi</span>
+              <strong id="progres-teks">0 / 19</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progres-bar"></div>
+            </div>
+          </div>
+
+          <div class="gejala-list" id="daftar-gejala"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+            <button type="button" class="btn btn-primary" id="btn-deteksi">
+              Deteksi Sekarang
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <strong>Disclaimer medis:</strong> Skrining ini bukan diagnosis. Hasil
+        fuzzy hanya menunjukkan kecenderungan awal berdasarkan gejala yang
+        dilaporkan. Konsultasikan kondisi Anda dengan dokter atau tenaga
+        kesehatan.
+      </p>
+      <div class="footer-bottom">
+        <p>NapasCare · Tugas Kecerdasan Buatan</p>
+        <p>HTML, CSS, dan JavaScript murni</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/knowledge.js"></script>
+  <script src="js/fuzzy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
